@@ -1,0 +1,1680 @@
+<!DOCTYPE html>
+<html lang="uz" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learn English — Creator Umar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    /* =========================================================
+       1. DESIGN TOKENS (White / Black / Green + Rangli Oyna)
+       ========================================================= */
+    :root {
+      --bg: #ecfdf5;
+      --glass-bg: rgba(255, 255, 255, 0.64);
+      --glass-bg-strong: rgba(255, 255, 255, 0.84);
+      --glass-bg-soft: rgba(220, 252, 231, 0.56);
+      --glass-border: rgba(22, 163, 74, 0.16);
+      --glass-border-strong: rgba(22, 163, 74, 0.36);
+      --text: #05140b;
+      --text-muted: #475569;
+      --blue: #15803d;
+      --blue-bright: #16a34a;
+      --blue-soft: rgba(22, 163, 74, 0.10);
+      --blue-glow: rgba(22, 163, 74, 0.30);
+      --shadow: 0 16px 40px -16px rgba(5, 46, 22, 0.14);
+      --shadow-hover: 0 24px 50px -16px rgba(22, 163, 74, 0.26);
+      --orb-1: rgba(34, 197, 94, 0.26);
+      --orb-2: rgba(5, 150, 105, 0.20);
+      --orb-3: rgba(15, 23, 42, 0.06);
+      --radius: 22px;
+      --radius-sm: 14px;
+    }
+
+    html.dark {
+      --bg: #030a06;
+      --glass-bg: rgba(6, 24, 15, 0.66);
+      --glass-bg-strong: rgba(8, 28, 18, 0.86);
+      --glass-bg-soft: rgba(12, 38, 24, 0.62);
+      --glass-border: rgba(74, 222, 128, 0.20);
+      --glass-border-strong: rgba(74, 222, 128, 0.42);
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --blue: #16a34a;
+      --blue-bright: #4ade80;
+      --blue-soft: rgba(34, 197, 94, 0.16);
+      --blue-glow: rgba(34, 197, 94, 0.38);
+      --shadow: 0 18px 44px -16px rgba(0, 0, 0, 0.78);
+      --shadow-hover: 0 24px 54px -16px rgba(34, 197, 94, 0.30);
+      --orb-1: rgba(22, 163, 74, 0.30);
+      --orb-2: rgba(5, 150, 105, 0.24);
+      --orb-3: rgba(20, 83, 45, 0.30);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.35s ease, color 0.35s ease;
+      line-height: 1.5;
+      position: relative;
+    }
+
+    /* Liquid Rail Scroll Progress Indicator */
+    .liquid-rail {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      z-index: 60;
+      background: linear-gradient(90deg, var(--blue), var(--blue-bright), #86efac);
+      box-shadow: 0 0 12px var(--blue-glow);
+      transition: width 0.08s linear;
+      pointer-events: none;
+    }
+
+    /* Ambient tinted glass orbs */
+    .bg-orbs {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(82px);
+      animation: floatOrb 18s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 440px;
+      height: 440px;
+      background: var(--orb-1);
+      top: -120px;
+      left: -80px;
+    }
+
+    .orb-2 {
+      width: 400px;
+      height: 400px;
+      background: var(--orb-2);
+      bottom: -110px;
+      right: -70px;
+      animation-delay: -6s;
+    }
+
+    .orb-3 {
+      width: 320px;
+      height: 320px;
+      background: var(--orb-3);
+      top: 40%;
+      left: 42%;
+      animation-delay: -11s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(34px, -26px) scale(1.07); }
+    }
+
+    /* Frosted glass surface */
+    .glass-panel {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      transition: transform 0.22s ease-out, box-shadow 0.28s ease, border-color 0.28s ease, background 0.3s ease;
+    }
+
+    /* =========================================================
+       2. ACTION BUTTONS & ICON BUTTONS (SVG Only, Crisp Tactile)
+       ========================================================= */
+    .action-btn {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--glass-border);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  box-shadow 0.25s ease,
+                  background-color 0.25s ease,
+                  border-color 0.25s ease,
+                  color 0.2s ease;
+    }
+
+    .action-btn:hover { transform: translateY(-2px) scale(1.02); }
+    .action-btn:active { transform: scale(0.94); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--blue-bright), var(--blue));
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.22);
+      box-shadow: 0 10px 24px -8px var(--blue-glow);
+    }
+
+    .btn-primary:hover { box-shadow: 0 14px 28px -8px var(--blue-glow); }
+
+    .btn-glass {
+      background: var(--glass-bg-strong);
+      color: var(--text);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .btn-glass:hover {
+      border-color: var(--blue-bright);
+      color: var(--blue-bright);
+    }
+
+    .svg-icon-btn {
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg-strong);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  border-color 0.22s ease,
+                  color 0.22s ease,
+                  background-color 0.22s ease,
+                  box-shadow 0.22s ease;
+    }
+
+    .svg-icon-btn:hover {
+      transform: translateY(-2px) scale(1.06);
+      border-color: var(--blue-bright);
+      color: var(--blue-bright);
+      box-shadow: 0 8px 18px -6px var(--blue-glow);
+    }
+
+    .svg-icon-btn:active { transform: scale(0.92); }
+
+    .svg-icon-btn.primary-icon {
+      background: linear-gradient(135deg, var(--blue-bright), var(--blue));
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 8px 18px -6px var(--blue-glow);
+    }
+
+    .svg-icon-btn.saved {
+      background: var(--blue-soft);
+      border-color: var(--blue-bright);
+      color: var(--blue-bright);
+    }
+
+    .svg-icon-btn.copied {
+      background: var(--blue-soft);
+      border-color: var(--blue-bright);
+      color: var(--blue-bright);
+    }
+
+    .ripple {
+      position: absolute;
+      border-radius: 50%;
+      transform: scale(0);
+      animation: rippleAnim 0.55s linear;
+      background: rgba(255, 255, 255, 0.4);
+      pointer-events: none;
+    }
+
+    @keyframes rippleAnim {
+      to { transform: scale(4); opacity: 0; }
+    }
+
+    /* =========================================================
+       3. TILT-IN 3D & HEADER (Sleek Typography, NO LE Box)
+       ========================================================= */
+    @keyframes tiltIn {
+      0% {
+        opacity: 0;
+        transform: perspective(1000px) rotateX(8deg) rotateY(-2deg) translateY(16px) scale(0.975);
+      }
+      100% {
+        opacity: 1;
+        transform: perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0) scale(1);
+      }
+    }
+
+    .section-view { display: none; }
+    .section-view.active {
+      display: block;
+      animation: tiltIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-stack {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-title {
+      font-size: 1.38rem;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      color: var(--text);
+    }
+
+    .brand-title .accent {
+      background: linear-gradient(135deg, var(--blue-bright), var(--blue));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .greeting-text {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--blue-bright);
+      margin-top: 2px;
+    }
+
+    /* Bending Tab Bar inside Header */
+    .liquid-tab-bar {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      width: 340px;
+      padding: 5px;
+      border-radius: 18px;
+      background: var(--glass-bg-soft);
+      border: 1px solid var(--glass-border);
+      overflow: hidden;
+    }
+
+    .stretchy-highlight {
+      position: absolute;
+      top: 5px;
+      bottom: 5px;
+      left: 5px;
+      width: calc(50% - 5px);
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--blue-bright), var(--blue));
+      box-shadow: 0 6px 18px -6px var(--blue-glow);
+      transition: transform 0.42s cubic-bezier(0.34, 1.45, 0.64, 1),
+                  width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .tab-btn {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 12px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      border-radius: 13px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.26s ease;
+    }
+
+    .tab-btn.active { color: #ffffff; }
+
+    /* Circular Settings Gear Button */
+    .settings-gear-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg-soft);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  border-color 0.25s ease,
+                  color 0.25s ease,
+                  box-shadow 0.25s ease;
+      flex-shrink: 0;
+    }
+
+    .settings-gear-btn:hover {
+      border-color: var(--blue-bright);
+      color: var(--blue-bright);
+      transform: rotate(45deg) scale(1.06);
+      box-shadow: 0 8px 20px -6px var(--blue-glow);
+    }
+
+    /* =========================================================
+       4. MAIN CONTENT & SECTION 1: KUNDALIK GAPLAR (NO SEARCH)
+       ========================================================= */
+    .main-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px 20px 36px;
+    }
+
+    .section-top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .section-heading {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .count-badge {
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      color: var(--blue-bright);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .pill-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--blue-bright);
+      color: var(--blue-bright);
+    }
+
+    .pill-btn.active {
+      background: linear-gradient(135deg, var(--blue-bright), var(--blue));
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 6px 16px -6px var(--blue-glow);
+    }
+
+    .phrases-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 15px;
+    }
+
+    .phrase-card {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .phrase-card:hover {
+      border-color: var(--glass-border-strong);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .phrase-cat-tag {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      color: var(--blue-bright);
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .phrase-en {
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      margin-top: 9px;
+    }
+
+    .phrase-uz {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-top: 3px;
+    }
+
+    .phrase-pron {
+      font-size: 0.8rem;
+      color: var(--blue-bright);
+      margin-top: 5px;
+      font-weight: 600;
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--glass-border);
+    }
+
+    /* =========================================================
+       5. SECTION 2: SMART TRANSLATE
+       ========================================================= */
+    .translate-panel { padding: 24px; }
+
+    .tr-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .lang-pill {
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      color: var(--blue-bright);
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .tr-grid {
+      display: grid;
+      grid-template-columns: 1fr 44px 1fr;
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .tr-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .tr-textarea {
+      width: 100%;
+      min-height: 175px;
+      resize: vertical;
+      border-radius: 18px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg-soft);
+      color: var(--text);
+      padding: 16px;
+      font-family: inherit;
+      font-size: 1.02rem;
+      line-height: 1.55;
+      outline: none;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .tr-textarea:focus {
+      border-color: var(--blue-bright);
+      box-shadow: 0 0 0 4px var(--blue-soft);
+    }
+
+    .autocorrect-badge {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: 12px;
+      background: var(--blue-soft);
+      border: 1px solid var(--glass-border-strong);
+      font-size: 0.82rem;
+      color: var(--text);
+    }
+
+    .autocorrect-badge.show { display: flex; }
+
+    .example-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+      align-items: center;
+    }
+
+    .history-wrap {
+      margin-top: 22px;
+      padding: 20px;
+    }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .history-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      background: var(--glass-bg-soft);
+      border: 1px solid var(--glass-border);
+      font-size: 0.88rem;
+    }
+
+    /* =========================================================
+       6. MODALS (Settings + Onboarding), TOAST & WATERMARK
+       ========================================================= */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(3, 7, 18, 0.65);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      transition: opacity 0.28s ease;
+    }
+
+    .modal-overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .modal-card {
+      width: min(100%, 420px);
+      padding: 28px 24px;
+      background: var(--glass-bg-strong);
+      animation: tiltIn 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .modal-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .setting-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 10px;
+    }
+
+    .theme-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .theme-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: 16px 12px;
+      border-radius: 16px;
+      border: 1.5px solid var(--glass-border);
+      background: var(--glass-bg-soft);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .theme-card:hover {
+      border-color: var(--blue-bright);
+      color: var(--blue-bright);
+    }
+
+    .theme-card.active {
+      border-color: var(--blue-bright);
+      background: var(--blue-soft);
+      color: var(--blue-bright);
+      box-shadow: 0 8px 20px -8px var(--blue-glow);
+    }
+
+    .modal-input {
+      width: 100%;
+      padding: 13px 15px;
+      border-radius: 14px;
+      border: 1px solid var(--glass-border-strong);
+      background: var(--glass-bg-soft);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .modal-input:focus {
+      border-color: var(--blue-bright);
+      box-shadow: 0 0 0 4px var(--blue-soft);
+    }
+
+    .toast {
+      position: fixed;
+      top: 78px;
+      right: 20px;
+      z-index: 95;
+      background: var(--text);
+      color: var(--bg);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-hover);
+      transform: translateY(-14px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.26s ease;
+    }
+
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    .creator-footer {
+      text-align: center;
+      padding: 28px 16px 40px;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .creator-mark {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      opacity: 0.72;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    @media (max-width: 820px) {
+      .header-inner {
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .liquid-tab-bar {
+        order: 3;
+        width: 100%;
+      }
+      .phrases-grid { grid-template-columns: 1fr; }
+      .tr-grid { grid-template-columns: 1fr; }
+      .tr-arrow { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Liquid Rail Scroll Progress Bar -->
+  <div id="liquid-rail" class="liquid-rail" aria-hidden="true"></div>
+
+  <!-- Ambient Glowing Gradient Orbs for Rangli Oyna Effect -->
+  <div class="bg-orbs" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Onboarding Modal (Shown if no name is saved) -->
+  <div id="onboarding-modal" class="modal-overlay hidden">
+    <div class="glass-panel modal-card" style="text-align:center;">
+      <h1 class="brand-title" style="font-size:1.75rem;margin-bottom:8px;">
+        Learn <span class="accent">English</span>
+      </h1>
+      <p style="color:var(--text-muted);font-size:0.92rem;margin-bottom:18px;">
+        Xush kelibsiz! Boshlash uchun ismingizni kiriting.
+      </p>
+      <form id="onboarding-form">
+        <input type="text" id="onboarding-input" class="modal-input" placeholder="Ismingizni kiriting" maxlength="28" required autocomplete="off" style="text-align:center;margin-bottom:14px;" />
+        <button type="submit" class="action-btn btn-primary" style="width:100%;padding:13px;">
+          Boshlash
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Settings Modal ("Sozlamalar") -->
+  <div id="settings-modal" class="modal-overlay hidden">
+    <div class="glass-panel modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title">Sozlamalar</h2>
+        <button id="close-settings" class="svg-icon-btn" title="Yopish" aria-label="Yopish">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <span class="setting-label">Fon ko'rinishi</span>
+      <div class="theme-cards">
+        <button type="button" class="theme-card" id="set-theme-light">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          Oq fon
+        </button>
+        <button type="button" class="theme-card" id="set-theme-dark">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          Qora fon
+        </button>
+      </div>
+
+      <form id="settings-name-form">
+        <label for="settings-name-input" class="setting-label">Ismingiz</label>
+        <div style="display:flex;gap:8px;">
+          <input type="text" id="settings-name-input" class="modal-input" placeholder="Ismingiz" maxlength="28" required autocomplete="off" />
+          <button type="submit" class="action-btn btn-primary" style="flex-shrink:0;">Saqlash</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">Bajarildi</div>
+
+  <!-- Header -->
+  <header class="top-header">
+    <div class="header-inner">
+      <!-- Sleek Typography Only (No LE Box, No Pencil Icon) -->
+      <div class="brand-stack">
+        <div class="brand-title">Learn <span class="accent">English</span></div>
+        <div class="greeting-text" id="greeting-text">Salom, Mehmon!</div>
+      </div>
+
+      <!-- Bending Tab Bar (Only 2 Tabs with Clean SVG Icons) -->
+      <div class="liquid-tab-bar" role="tablist">
+        <div class="stretchy-highlight" id="stretchy-pill"></div>
+        <button class="tab-btn active" data-tab="phrases" role="tab">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          Kundalik gaplar
+        </button>
+        <button class="tab-btn" data-tab="translate" role="tab">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+          Translate
+        </button>
+      </div>
+
+      <!-- Single Circular Settings Gear Button -->
+      <button id="open-settings" class="settings-gear-btn" title="Sozlamalar" aria-label="Sozlamalar">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <!-- =====================================
+         SECTION 1: KUNDALIK GAPLAR (NO SEARCH)
+         ===================================== -->
+    <section id="view-phrases" class="section-view active">
+      <div class="section-top-meta">
+        <h2 class="section-heading">Kundalik gaplar</h2>
+        <span class="count-badge" id="phrase-count-badge">0 ta gap</span>
+      </div>
+
+      <div class="filter-pills" id="category-pills"></div>
+      <div class="phrases-grid" id="phrases-grid"></div>
+    </section>
+
+    <!-- =====================================
+         SECTION 2: SMART TRANSLATE
+         ===================================== -->
+    <section id="view-translate" class="section-view">
+      <div class="glass-panel translate-panel">
+        <div class="tr-top-bar">
+          <span class="lang-pill" id="tr-from-label">O'zbekcha</span>
+          <button class="action-btn btn-glass" id="tr-swap" title="Tilni almashtirish">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg>
+            Tilni almashtirish
+          </button>
+          <span class="lang-pill" id="tr-to-label">Inglizcha</span>
+        </div>
+
+        <div class="tr-grid">
+          <div class="tr-box">
+            <textarea id="tr-input" class="tr-textarea" placeholder="So'z yoki gap kiriting... (Ctrl+Enter — tezkor tarjima)"></textarea>
+            <div id="autocorrect-badge" class="autocorrect-badge">
+              <span id="autocorrect-text"></span>
+              <button class="action-btn btn-glass" id="apply-correction" style="padding:5px 10px;font-size:0.76rem;">Qo'llash</button>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button class="action-btn btn-primary" id="tr-go">Tarjima qilish</button>
+              <button class="svg-icon-btn" id="tr-clear" title="Tozalash" aria-label="Tozalash">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+              </button>
+              <button class="svg-icon-btn" id="tr-speak-in" title="Tinglash" aria-label="Tinglash">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="tr-arrow" style="display:flex;align-items:center;justify-content:center;color:var(--blue-bright);">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </div>
+
+          <div class="tr-box">
+            <textarea id="tr-output" class="tr-textarea" readonly placeholder="Tarjima natijasi bu yerda ko'rinadi..."></textarea>
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+              <div style="display:flex;gap:8px;">
+                <button class="svg-icon-btn" id="tr-copy" title="Nusxalash" aria-label="Nusxalash">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                </button>
+                <button class="svg-icon-btn" id="tr-speak-out" title="Tinglash" aria-label="Tinglash">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                </button>
+              </div>
+              <span id="tr-status" style="font-size:0.78rem;color:var(--blue-bright);font-weight:700;">Tayyor</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="example-chips">
+          <span style="font-size:0.8rem;color:var(--text-muted);font-weight:600;">Misollar:</span>
+          <button class="pill-btn" data-ex="Mening ismim Umar" data-dir="uz|en">Mening ismim Umar</button>
+          <button class="pill-btn" data-ex="Salom" data-dir="uz|en">Salom</button>
+          <button class="pill-btn" data-ex="Qalaysiz?" data-dir="uz|en">Qalaysiz?</button>
+          <button class="pill-btn" data-ex="I lern english" data-dir="en|uz">I lern english</button>
+          <button class="pill-btn" data-ex="I love english" data-dir="en|uz">I love english</button>
+        </div>
+      </div>
+
+      <!-- Recent History -->
+      <div class="glass-panel history-wrap">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <h3 style="font-size:1rem;font-weight:800;">Oxirgi tarjimalar</h3>
+          <button class="svg-icon-btn" id="clear-history" title="Tarixni tozalash" aria-label="Tarixni tozalash">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+          </button>
+        </div>
+        <div id="history-list" class="history-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Permanent Non-clickable Watermark -->
+  <footer class="creator-footer" aria-hidden="true">
+    <div class="creator-mark">CREATOR UMAR</div>
+  </footer>
+
+  <script>
+    /* =========================================================
+       INLINE SVG ICON TEMPLATES (ZERO EMOJIS)
+       ========================================================= */
+    const ICONS = {
+      volume: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`,
+      copy: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>`,
+      check: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>`,
+      bookmark: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>`,
+      bookmarkFilled: `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>`
+    };
+
+    /* =========================================================
+       DATA: 108 EVERYDAY SENTENCES
+       ========================================================= */
+    const CATEGORIES = [
+      'Hammasi',
+      'Saqlanganlar',
+      'Salomlashish',
+      'Kundalik ishlar',
+      "Do'kon va bozor",
+      'Kafe va ovqat',
+      "Yo'l va transport",
+      "Ish va o'qish",
+      'Telefon va internet',
+      "Sog'liq va yordam",
+      "His-tuyg'ular"
+    ];
+
+    const PHRASES = [
+      { cat: 'Salomlashish', en: 'Hello! How are you?', uz: 'Salom! Qalaysiz?', pr: 'Helo! Hau ar yu?' },
+      { cat: 'Salomlashish', en: 'Good morning!', uz: 'Xayrli tong!', pr: 'Gud morning!' },
+      { cat: 'Salomlashish', en: 'Good afternoon!', uz: 'Xayrli kun!', pr: 'Gud afternun!' },
+      { cat: 'Salomlashish', en: 'Good evening!', uz: 'Xayrli kech!', pr: 'Gud ivning!' },
+      { cat: 'Salomlashish', en: 'Good night!', uz: 'Xayrli tun!', pr: 'Gud nayt!' },
+      { cat: 'Salomlashish', en: 'I am fine, thank you.', uz: 'Men yaxshiman, rahmat.', pr: 'Ay em fayn, senk yu.' },
+      { cat: 'Salomlashish', en: 'What is your name?', uz: 'Ismingiz nima?', pr: 'Uot iz yor neym?' },
+      { cat: 'Salomlashish', en: 'My name is Umar.', uz: 'Mening ismim Umar.', pr: 'May neym iz Umar.' },
+      { cat: 'Salomlashish', en: 'Nice to meet you!', uz: 'Tanishganimdan xursandman!', pr: 'Nays tu mit yu!' },
+      { cat: 'Salomlashish', en: 'Where are you from?', uz: 'Qayerdansiz?', pr: 'Uer ar yu from?' },
+      { cat: 'Salomlashish', en: 'I am from Uzbekistan.', uz: "Men O'zbekistondanman.", pr: 'Ay em from Uzbekistan.' },
+      { cat: 'Salomlashish', en: 'How is your family?', uz: 'Oilangiz yaxshimi?', pr: 'Hau iz yor femili?' },
+      { cat: 'Salomlashish', en: 'See you tomorrow!', uz: "Ertaga ko'rishamiz!", pr: 'Si yu tumorou!' },
+      { cat: 'Salomlashish', en: 'Have a nice day!', uz: "Kuningiz xayrli o'tsin!", pr: 'Hev e nays dey!' },
+
+      { cat: 'Kundalik ishlar', en: 'I wake up early.', uz: "Men erta uyg'onaman.", pr: 'Ay ueyk ap örli.' },
+      { cat: 'Kundalik ishlar', en: 'I wash my face and brush my teeth.', uz: 'Yuzimni yuvaman va tishimni tozalayman.', pr: 'Ay uosh may feys end brash may tis.' },
+      { cat: 'Kundalik ishlar', en: 'It is time for breakfast.', uz: "Nonushta vaqti bo'ldi.", pr: 'It iz taym for brekfest.' },
+      { cat: 'Kundalik ishlar', en: 'I am going to work.', uz: 'Men ishga ketyapman.', pr: 'Ay em going tu uörk.' },
+      { cat: 'Kundalik ishlar', en: 'I will be back soon.', uz: 'Tez orada qaytaman.', pr: 'Ay uil bi bek sun.' },
+      { cat: 'Kundalik ishlar', en: 'What time is it?', uz: "Soat necha bo'ldi?", pr: 'Uot taym iz it?' },
+      { cat: 'Kundalik ishlar', en: 'I need to clean the room.', uz: 'Xonani tozalashim kerak.', pr: 'Ay nid tu klin ze rum.' },
+      { cat: 'Kundalik ishlar', en: 'Please turn on the light.', uz: 'Iltimos, chiroqni yoqing.', pr: 'Pliz törn on ze layt.' },
+      { cat: 'Kundalik ishlar', en: 'Please turn off the light.', uz: "Iltimos, chiroqni o'chiring.", pr: 'Pliz törn of ze layt.' },
+      { cat: 'Kundalik ishlar', en: 'Close the door, please.', uz: 'Iltimos, eshikni yoping.', pr: 'Klouz ze dor, pliz.' },
+      { cat: 'Kundalik ishlar', en: 'Open the window.', uz: 'Derazani oching.', pr: 'Oupen ze uindou.' },
+      { cat: 'Kundalik ishlar', en: 'I am very tired today.', uz: 'Bugun juda charchadim.', pr: 'Ay em veri tayrd tudey.' },
+      { cat: 'Kundalik ishlar', en: 'I am going to sleep now.', uz: 'Endi uxlagani ketyapman.', pr: 'Ay em going tu slip nau.' },
+      { cat: 'Kundalik ishlar', en: 'Did you sleep well?', uz: 'Yaxshi uxladingizmi?', pr: 'Did yu slip uel?' },
+
+      { cat: "Do'kon va bozor", en: 'How much is this?', uz: 'Bu qancha turadi?', pr: 'Hau mach iz zis?' },
+      { cat: "Do'kon va bozor", en: 'That is too expensive.', uz: 'Bu juda qimmat.', pr: 'Zet iz tu ikspensiv.' },
+      { cat: "Do'kon va bozor", en: 'Do you have a smaller size?', uz: "Kichikroq o'lchami bormi?", pr: 'Du yu hev e smoler sayz?' },
+      { cat: "Do'kon va bozor", en: 'Do you have a bigger size?', uz: "Kattaroq o'lchami bormi?", pr: 'Du yu hev e biger sayz?' },
+      { cat: "Do'kon va bozor", en: 'Can I pay by card?', uz: "Karta bilan to'lasam bo'ladimi?", pr: 'Ken ay pey bay kard?' },
+      { cat: "Do'kon va bozor", en: 'I will pay in cash.', uz: "Naqd pulda to'layman.", pr: 'Ay uil pey in kesh.' },
+      { cat: "Do'kon va bozor", en: 'Give me a bag, please.', uz: 'Iltimos, paket bering.', pr: 'Giv mi e beg, pliz.' },
+      { cat: "Do'kon va bozor", en: 'I am just looking, thank you.', uz: 'Shunchaki qarab turibman, rahmat.', pr: 'Ay em jast luking, senk yu.' },
+      { cat: "Do'kon va bozor", en: 'Can you give me a discount?', uz: 'Chegirma qilib bera olasizmi?', pr: 'Ken yu giv mi e diskaunt?' },
+      { cat: "Do'kon va bozor", en: 'I will take this one.', uz: 'Men mana shunisini olaman.', pr: 'Ay uil teyk zis uan.' },
+      { cat: "Do'kon va bozor", en: 'Where is the checkout?', uz: 'Kassa qayerda?', pr: 'Uer iz ze chekaut?' },
+      { cat: "Do'kon va bozor", en: 'Here is your receipt.', uz: 'Mana sizning chekingiz.', pr: 'Hir iz yor risit.' },
+
+      { cat: 'Kafe va ovqat', en: 'I am hungry.', uz: 'Qornim ochdi.', pr: 'Ay em hangri.' },
+      { cat: 'Kafe va ovqat', en: 'I am thirsty.', uz: 'Chanqadim.', pr: 'Ay em sörsti.' },
+      { cat: 'Kafe va ovqat', en: 'Can I see the menu, please?', uz: 'Iltimos, menyuni bera olasizmi?', pr: 'Ken ay si ze menyu, pliz?' },
+      { cat: 'Kafe va ovqat', en: 'A cup of tea, please.', uz: 'Bir piyola choy, iltimos.', pr: 'E kap ov ti, pliz.' },
+      { cat: 'Kafe va ovqat', en: 'Bring me some water, please.', uz: 'Iltimos, ozgina suv olib keling.', pr: 'Bring mi sam uoter, pliz.' },
+      { cat: 'Kafe va ovqat', en: 'The food is delicious!', uz: 'Ovqat juda mazali!', pr: 'Ze fud iz delishes!' },
+      { cat: 'Kafe va ovqat', en: 'The bill, please.', uz: 'Hisobni bering, iltimos.', pr: 'Ze bil, pliz.' },
+      { cat: 'Kafe va ovqat', en: 'Is it spicy?', uz: 'Bu achchiqmi?', pr: 'Iz it spaysi?' },
+      { cat: 'Kafe va ovqat', en: 'I do not eat meat.', uz: "Men go'sht yemayman.", pr: 'Ay du not it mit.' },
+      { cat: 'Kafe va ovqat', en: 'Enjoy your meal!', uz: 'Yoqimli ishtaha!', pr: 'Enjoy yor mil!' },
+      { cat: 'Kafe va ovqat', en: 'One coffee with milk.', uz: 'Sutli bitta qahva.', pr: 'Uan kofi uiz milk.' },
+      { cat: 'Kafe va ovqat', en: 'Everything was great!', uz: "Hammasi a'lo darajada bo'ldi!", pr: 'Evrisin uoz greyt!' },
+
+      { cat: "Yo'l va transport", en: 'Excuse me, where is the bus stop?', uz: 'Kechirasiz, avtobus bekati qayerda?', pr: 'Ikskyuz mi, uer iz ze bas stop?' },
+      { cat: "Yo'l va transport", en: 'Where is the metro station?', uz: 'Metro bekati qayerda?', pr: 'Uer iz ze metro steyshn?' },
+      { cat: "Yo'l va transport", en: 'Go straight ahead.', uz: "To'g'riga yuring.", pr: 'Gou streyt ehed.' },
+      { cat: "Yo'l va transport", en: 'Turn left.', uz: 'Chapga buriling.', pr: 'Törn left.' },
+      { cat: "Yo'l va transport", en: 'Turn right.', uz: "O'ngga buriling.", pr: 'Törn rayt.' },
+      { cat: "Yo'l va transport", en: 'Stop here, please.', uz: "Iltimos, shu yerda to'xtating.", pr: 'Stop hir, pliz.' },
+      { cat: "Yo'l va transport", en: 'How far is it?', uz: 'U yer qanchalik uzoq?', pr: 'Hau far iz it?' },
+      { cat: "Yo'l va transport", en: 'I am lost.', uz: "Men yo'ldan adashdim.", pr: 'Ay em lost.' },
+      { cat: "Yo'l va transport", en: 'I need a taxi.', uz: 'Menga taksi kerak.', pr: 'Ay nid e teksi.' },
+      { cat: "Yo'l va transport", en: 'Take me to this address.', uz: 'Meni shu manzilga olib boring.', pr: 'Teyk mi tu zis edres.' },
+      { cat: "Yo'l va transport", en: 'Is it far from here?', uz: 'Bu yerdan uzoqmi?', pr: 'Iz it far from hir?' },
+      { cat: "Yo'l va transport", en: 'Have a safe trip!', uz: "Oq yo'l! Xavfsiz safar tilayman!", pr: 'Hev e seyf trip!' },
+
+      { cat: "Ish va o'qish", en: 'I am learning English.', uz: "Men ingliz tilini o'rganyapman.", pr: 'Ay em lörning inglish.' },
+      { cat: "Ish va o'qish", en: 'Can you repeat that, please?', uz: 'Iltimos, shuni qaytara olasizmi?', pr: 'Ken yu ripit zet, pliz?' },
+      { cat: "Ish va o'qish", en: 'Speak slowly, please.', uz: 'Iltimos, sekinroq gapiring.', pr: 'Spik slouli, pliz.' },
+      { cat: "Ish va o'qish", en: 'I do not understand.', uz: 'Men tushunmayapman.', pr: 'Ay du not anderstend.' },
+      { cat: "Ish va o'qish", en: 'What does this word mean?', uz: "Bu so'z nimani anglatadi?", pr: 'Uot daz zis uörd min?' },
+      { cat: "Ish va o'qish", en: 'How do you spell that?', uz: "Bu so'z qanday yoziladi?", pr: 'Hau du yu spel zet?' },
+      { cat: "Ish va o'qish", en: 'I have a question.', uz: 'Menda savol bor.', pr: 'Ay hev e kueschn.' },
+      { cat: "Ish va o'qish", en: 'I am busy right now.', uz: 'Hozir bandman.', pr: 'Ay em bizi rayt nau.' },
+      { cat: "Ish va o'qish", en: 'Let us take a break.', uz: 'Keling, tanaffus qilamiz.', pr: 'Let as teyk e breyk.' },
+      { cat: "Ish va o'qish", en: 'Good job!', uz: 'Barakalla! Yaxshi ish!', pr: 'Gud job!' },
+      { cat: "Ish va o'qish", en: 'I will finish it today.', uz: 'Men buni bugun tugataman.', pr: 'Ay uil finish it tudey.' },
+      { cat: "Ish va o'qish", en: 'Practice makes perfect.', uz: 'Mashq mukammallikka olib boradi.', pr: 'Prektis meyks pörfekt.' },
+
+      { cat: 'Telefon va internet', en: 'My phone battery is low.', uz: 'Telefonimning quvvati kam qoldi.', pr: 'May foun bateri iz lou.' },
+      { cat: 'Telefon va internet', en: 'What is the Wi-Fi password?', uz: 'Wi-Fi paroli nima?', pr: 'Uot iz ze uay-fay pesuörd?' },
+      { cat: 'Telefon va internet', en: 'I will call you back later.', uz: "Keyinroq qo'ng'iroq qilib yuboraman.", pr: 'Ay uil kol yu bek leyter.' },
+      { cat: 'Telefon va internet', en: 'Send me a message.', uz: 'Menga xabar yuboring.', pr: 'Send mi e mesij.' },
+      { cat: 'Telefon va internet', en: 'Can you hear me?', uz: 'Meni eshityapsizmi?', pr: 'Ken yu hir mi?' },
+      { cat: 'Telefon va internet', en: 'The internet is slow.', uz: 'Internet sekin ishlayapti.', pr: 'Ze internet iz slou.' },
+      { cat: 'Telefon va internet', en: 'I sent you the photo.', uz: 'Sizga rasmni yubordim.', pr: 'Ay sent yu ze fouto.' },
+      { cat: 'Telefon va internet', en: 'Hold on a second.', uz: 'Bir soniya kuting.', pr: 'Hould on e sekond.' },
+      { cat: 'Telefon va internet', en: 'You got the wrong number.', uz: "Noto'g'ri raqamga tushdingiz.", pr: 'Yu got ze rong namber.' },
+      { cat: 'Telefon va internet', en: 'Check your email.', uz: 'Elektron pochtangizni tekshiring.', pr: 'Chek yor imeyl.' },
+
+      { cat: "Sog'liq va yordam", en: 'Can you help me, please?', uz: 'Iltimos, menga yordam bera olasizmi?', pr: 'Ken yu help mi, pliz?' },
+      { cat: "Sog'liq va yordam", en: 'I need a doctor.', uz: 'Menga shifokor kerak.', pr: 'Ay nid e doktr.' },
+      { cat: "Sog'liq va yordam", en: 'I have a headache.', uz: "Boshim og'riyapti.", pr: 'Ay hev e hedeyk.' },
+      { cat: "Sog'liq va yordam", en: 'I do not feel well.', uz: "O'zimni yaxshi his qilmayapman.", pr: 'Ay du not fil uel.' },
+      { cat: "Sog'liq va yordam", en: 'Call an ambulance!', uz: 'Tez yordam chaqiring!', pr: 'Kol en embyulans!' },
+      { cat: "Sog'liq va yordam", en: 'Where is the pharmacy?', uz: 'Dorixona qayerda?', pr: 'Uer iz ze farmasi?' },
+      { cat: "Sog'liq va yordam", en: 'Get well soon!', uz: "Tezroq sog'ayib keting!", pr: 'Get uel sun!' },
+      { cat: "Sog'liq va yordam", en: 'I am sorry to bother you.', uz: 'Bezovta qilganim uchun uzr.', pr: 'Ay em sori tu bozer yu.' },
+      { cat: "Sog'liq va yordam", en: 'Be careful!', uz: "Ehtiyot bo'ling!", pr: 'Bi kerful!' },
+      { cat: "Sog'liq va yordam", en: 'Everything will be okay.', uz: "Hammasi yaxshi bo'ladi.", pr: 'Evrisin uil bi oukey.' },
+
+      { cat: "His-tuyg'ular", en: 'I am very happy!', uz: 'Men juda xursandman!', pr: 'Ay em veri hepi!' },
+      { cat: "His-tuyg'ular", en: 'Thank you so much!', uz: 'Katta rahmat!', pr: 'Senk yu sou mach!' },
+      { cat: "His-tuyg'ular", en: 'You are welcome!', uz: 'Arzimaydi!', pr: 'Yu ar uelkam!' },
+      { cat: "His-tuyg'ular", en: 'I am sorry.', uz: 'Kechirasiz / Afsusdaman.', pr: 'Ay em sori.' },
+      { cat: "His-tuyg'ular", en: 'No problem!', uz: "Muammo yo'q!", pr: 'Nou problem!' },
+      { cat: "His-tuyg'ular", en: 'I like it a lot.', uz: 'Menga bu juda yoqdi.', pr: 'Ay layk it e lot.' },
+      { cat: "His-tuyg'ular", en: 'I love English.', uz: "Men ingliz tilini yaxshi ko'raman.", pr: 'Ay lav inglish.' },
+      { cat: "His-tuyg'ular", en: 'That is amazing!', uz: 'Bu ajoyib!', pr: 'Zet iz emeyzing!' },
+      { cat: "His-tuyg'ular", en: 'I agree with you.', uz: 'Siz bilan roziman.', pr: 'Ay egri uiz yu.' },
+      { cat: "His-tuyg'ular", en: 'Do not worry.', uz: 'Xavotir olmang.', pr: 'Du not uori.' },
+      { cat: "His-tuyg'ular", en: 'I miss you.', uz: "Sizni sog'indim.", pr: 'Ay mis yu.' },
+      { cat: "His-tuyg'ular", en: 'That makes sense.', uz: "Tushunarli / Mantiqan to'g'ri.", pr: 'Zet meyks sens.' }
+    ];
+
+    /* =========================================================
+       SMART AUTO-CORRECTION & DICTIONARY ENGINE
+       ========================================================= */
+    const UZ_TYPOS = {
+      'salm': 'salom', 'slm': 'salom', 'saloom': 'salom',
+      'ingiliz': 'ingliz', 'inglis': 'ingliz', 'ingilizcha': 'inglizcha',
+      'hohlayman': 'xohlayman', 'xoxlayman': 'xohlayman',
+      'rahmt': 'rahmat', 'raxmat': 'rahmat', 'raxmt': 'rahmat',
+      'yaxsh': 'yaxshi', 'yaxshman': 'yaxshiman',
+      'qalesiz': 'qalaysiz', 'qalesan': 'qalaysan',
+      'ismm': 'ismim', 'menng': 'mening', 'mning': 'mening',
+      'bilmiman': 'bilmayman', 'organyapman': "o'rganyapman",
+      'organaman': "o'rganaman", 'koraman': "ko'raman",
+      'iltmos': 'iltimos', 'ilimos': 'iltimos'
+    };
+
+    const EN_TYPOS = {
+      'lern': 'learn', 'lerning': 'learning', 'inglish': 'english',
+      'engilish': 'english', 'englsih': 'english', 'helo': 'hello',
+      'hllo': 'hello', 'tanks': 'thanks', 'thnk': 'thank', 'luv': 'love',
+      'loev': 'love', 'gud': 'good', 'goot': 'good', 'mornng': 'morning',
+      'plese': 'please', 'plz': 'please', 'sory': 'sorry', 'sori': 'sorry',
+      'frend': 'friend', 'frind': 'friend', 'sity': 'city', 'skool': 'school',
+      'woter': 'water', 'naem': 'name', 'spik': 'speak', 'todey': 'today',
+      'heppy': 'happy', 'beutiful': 'beautiful'
+    };
+
+    const UZ_EN_DICT = {
+      'salom': 'Hello', 'assalomu alaykum': 'Hello', 'xayr': 'Goodbye',
+      'rahmat': 'Thank you', 'katta rahmat': 'Thank you very much',
+      'arzimaydi': 'You are welcome', 'iltimos': 'Please',
+      'kechirasiz': 'Excuse me', 'ha': 'Yes', "yo'q": 'No',
+      'qalaysiz': 'How are you?', 'qalaysan': 'How are you?',
+      'yaxshiman': 'I am fine', 'men yaxshiman': 'I am fine',
+      'xayrli tong': 'Good morning', 'xayrli kun': 'Good afternoon',
+      'xayrli kech': 'Good evening', 'xayrli tun': 'Good night',
+      'men': 'I', 'sen': 'you', 'siz': 'you', 'u': 'he/she', 'biz': 'we',
+      'kitob': 'book', 'suv': 'water', 'non': 'bread', 'uy': 'house',
+      'maktab': 'school', 'ish': 'work', 'shahar': 'city', "do'st": 'friend',
+      'telefon': 'phone', 'bugun': 'today', 'ertaga': 'tomorrow',
+      'kecha': 'yesterday', 'yaxshi': 'good', 'yomon': 'bad', 'katta': 'big',
+      'kichik': 'small', 'ingliz tili': 'English', 'yordam': 'help',
+      'menga yordam bering': 'Help me, please'
+    };
+
+    const EN_UZ_DICT = {
+      'hello': 'Salom', 'hi': 'Salom', 'goodbye': 'Xayr', 'bye': 'Xayr',
+      'thank you': 'Rahmat', 'thanks': 'Rahmat', 'please': 'Iltimos',
+      'sorry': 'Kechirasiz', 'yes': 'Ha', 'no': "Yo'q",
+      'how are you': 'Qalaysiz?', 'i am fine': 'Men yaxshiman',
+      'good morning': 'Xayrli tong', 'good afternoon': 'Xayrli kun',
+      'good evening': 'Xayrli kech', 'good night': 'Xayrli tun',
+      'i learn english': "Men ingliz tilini o'rganaman",
+      'i am learning english': "Men ingliz tilini o'rganyapman",
+      'i love english': "Men ingliz tilini yaxshi ko'raman",
+      'book': 'kitob', 'water': 'suv', 'bread': 'non', 'house': 'uy',
+      'home': 'uy', 'school': 'maktab', 'work': 'ish', 'city': 'shahar',
+      'friend': "do'st", 'phone': 'telefon', 'today': 'bugun',
+      'tomorrow': 'ertaga', 'yesterday': 'kecha', 'good': 'yaxshi',
+      'bad': 'yomon', 'big': 'katta', 'small': 'kichik', 'english': 'ingliz tili',
+      'help': 'yordam', 'love': "yaxshi ko'raman", 'learn': "o'rganaman"
+    };
+
+    // Index all 108 everyday phrases into local dicts
+    PHRASES.forEach(p => {
+      const enKey = p.en.replace(/[.!?]+$/g, '').toLowerCase();
+      const uzKey = p.uz.replace(/[.!?]+$/g, '').toLowerCase();
+      if (!EN_UZ_DICT[enKey]) EN_UZ_DICT[enKey] = p.uz;
+      if (!UZ_EN_DICT[uzKey]) UZ_EN_DICT[uzKey] = p.en;
+    });
+
+    /* =========================================================
+       STATE & HELPERS
+       ========================================================= */
+    let activeCategory = 'Hammasi';
+    let trDir = 'uz|en';
+    let pendingCorrection = '';
+
+    const getLS = (k, d) => {
+      try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }
+      catch { return d; }
+    };
+    const setLS = (k, v) => {
+      try { localStorage.setItem(k, JSON.stringify(v)); } catch {}
+    };
+
+    let bookmarks = getLS('le_bookmarks', []);
+    let trHistory = getLS('le_tr_history', []);
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2000);
+    }
+
+    function decodeHtmlEntities(str) {
+      if (!str) return '';
+      const doc = new DOMParser().parseFromString(str, 'text/html');
+      return doc.documentElement.textContent || str;
+    }
+
+    function speakText(text, lang = 'en-US') {
+      if (!('speechSynthesis' in window)) {
+        showToast("Brauzeringiz audio o'qishni qo'llab-quvvatlamaydi");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = lang;
+      u.rate = 0.95;
+      window.speechSynthesis.speak(u);
+    }
+
+    function copyText(text, btnEl = null) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+      showToast('Nusxalandi');
+
+      if (btnEl) {
+        const orig = btnEl.innerHTML;
+        btnEl.innerHTML = ICONS.check;
+        btnEl.classList.add('copied');
+        setTimeout(() => {
+          btnEl.innerHTML = orig;
+          btnEl.classList.remove('copied');
+        }, 1200);
+      }
+    }
+
+    function capName(s) {
+      return s.trim().split(/\s+/).map(w => w ? w[0].toUpperCase() + w.slice(1) : '').join(' ');
+    }
+
+    function autoCorrectText(text, dir) {
+      const normalized = text.replace(/[‘’`ʻ]/g, "'").replace(/\s+/g, ' ').trim();
+      if (!normalized) return { corrected: '', changed: false };
+      let changed = false;
+
+      const fixed = normalized.split(' ').map(raw => {
+        const m = raw.match(/^([^a-zA-Z']*)([a-zA-Z']+)([^a-zA-Z']*)$/);
+        if (!m) return raw;
+        const [, pre, core, post] = m;
+        const low = core.toLowerCase();
+        if (dir === 'uz|en' && UZ_TYPOS[low]) {
+          changed = true;
+          return pre + UZ_TYPOS[low] + post;
+        }
+        if (dir === 'en|uz') {
+          if (low === 'i' && core !== 'I') { changed = true; return pre + 'I' + post; }
+          if (EN_TYPOS[low]) { changed = true; return pre + EN_TYPOS[low] + post; }
+        }
+        return raw;
+      }).join(' ');
+
+      return { corrected: fixed, changed: changed && fixed !== text.trim() };
+    }
+
+    function matchLocalTranslation(text, dir) {
+      const clean = text.replace(/[‘’`ʻ]/g, "'").replace(/[.!?]+$/g, '').trim();
+      const low = clean.toLowerCase();
+
+      if (dir === 'uz|en') {
+        let m;
+        if ((m = clean.match(/^mening ismim\s+(.+)$/i))) return `My name is ${capName(m[1])}`;
+        if ((m = clean.match(/^men\s+(\d+)\s+yoshdaman$/i))) return `I am ${m[1]} years old`;
+        if ((m = clean.match(/^men\s+(.+?)\s*danman$/i))) return `I am from ${capName(m[1])}`;
+        if ((m = clean.match(/^men\s+(.+?)\s*ni yaxshi ko'raman$/i))) return `I love ${m[1]}`;
+        if (UZ_EN_DICT[low]) return UZ_EN_DICT[low];
+      } else {
+        let m;
+        if ((m = clean.match(/^my name is\s+(.+)$/i))) return `Mening ismim ${capName(m[1])}`;
+        if ((m = clean.match(/^i am\s+(\d+)\s+years old$/i))) return `Men ${m[1]} yoshdaman`;
+        if ((m = clean.match(/^i am from\s+(.+)$/i))) return `Men ${capName(m[1])}danman`;
+        if ((m = clean.match(/^i love\s+(.+)$/i))) return `Men ${m[1]}ni yaxshi ko'raman`;
+        if ((m = clean.match(/^i learn\s+(.+)$/i))) return `Men ${m[1]}ni o'rganaman`;
+        if (EN_UZ_DICT[low]) return EN_UZ_DICT[low];
+      }
+      return null;
+    }
+
+    /* Liquid Rail Scroll Progress */
+    window.addEventListener('scroll', () => {
+      const docH = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docH > 0 ? Math.min(100, (window.scrollY / docH) * 100) : 0;
+      document.getElementById('liquid-rail').style.width = `${pct}%`;
+    });
+
+    /* Subtle 3D Tilt on Cards */
+    function bindTilt() {
+      document.querySelectorAll('.phrase-card').forEach(card => {
+        if (card.dataset.tilt) return;
+        card.dataset.tilt = '1';
+        card.addEventListener('mousemove', (e) => {
+          const r = card.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width - 0.5;
+          const y = (e.clientY - r.top) / r.height - 0.5;
+          card.style.transform = `perspective(850px) rotateX(${(-y * 4).toFixed(2)}deg) rotateY(${(x * 4).toFixed(2)}deg)`;
+        });
+        card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+      });
+    }
+
+    /* Action button ripple */
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('.action-btn');
+      if (!btn) return;
+      const c = document.createElement('span');
+      const d = Math.max(btn.clientWidth, btn.clientHeight);
+      const r = btn.getBoundingClientRect();
+      c.style.width = c.style.height = `${d}px`;
+      c.style.left = `${e.clientX - r.left - d / 2}px`;
+      c.style.top = `${e.clientY - r.top - d / 2}px`;
+      c.classList.add('ripple');
+      const old = btn.querySelector('.ripple');
+      if (old) old.remove();
+      btn.appendChild(c);
+    });
+
+    /* =========================================================
+       THEME, ONBOARDING & SETTINGS MODAL
+       ========================================================= */
+    function applyTheme(mode) {
+      const isDark = mode === 'dark';
+      document.documentElement.classList.toggle('dark', isDark);
+      document.getElementById('set-theme-light').classList.toggle('active', !isDark);
+      document.getElementById('set-theme-dark').classList.toggle('active', isDark);
+      localStorage.setItem('le_theme', mode);
+    }
+
+    function initAppAuthAndSettings() {
+      applyTheme(localStorage.getItem('le_theme') || 'light');
+
+      const savedName = localStorage.getItem('le_username');
+      const greet = document.getElementById('greeting-text');
+      const onbModal = document.getElementById('onboarding-modal');
+      const setModal = document.getElementById('settings-modal');
+
+      if (!savedName) {
+        onbModal.classList.remove('hidden');
+        setTimeout(() => document.getElementById('onboarding-input').focus(), 200);
+      } else {
+        greet.textContent = `Salom, ${savedName}!`;
+      }
+
+      document.getElementById('onboarding-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const val = document.getElementById('onboarding-input').value.trim();
+        if (!val) return;
+        localStorage.setItem('le_username', val);
+        greet.textContent = `Salom, ${val}!`;
+        onbModal.classList.add('hidden');
+        showToast(`Xush kelibsiz, ${val}!`);
+      });
+
+      document.getElementById('open-settings').addEventListener('click', () => {
+        document.getElementById('settings-name-input').value = localStorage.getItem('le_username') || '';
+        setModal.classList.remove('hidden');
+      });
+
+      document.getElementById('close-settings').addEventListener('click', () => {
+        setModal.classList.add('hidden');
+      });
+
+      setModal.addEventListener('click', (e) => {
+        if (e.target === setModal) setModal.classList.add('hidden');
+      });
+
+      document.getElementById('set-theme-light').addEventListener('click', () => applyTheme('light'));
+      document.getElementById('set-theme-dark').addEventListener('click', () => applyTheme('dark'));
+
+      document.getElementById('settings-name-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const val = document.getElementById('settings-name-input').value.trim();
+        if (!val) return;
+        localStorage.setItem('le_username', val);
+        greet.textContent = `Salom, ${val}!`;
+        setModal.classList.add('hidden');
+        showToast('Ism saqlandi');
+      });
+    }
+
+    /* =========================================================
+       BENDING TAB BAR
+       ========================================================= */
+    function switchTab(tab) {
+      document.querySelectorAll('.section-view').forEach(s => s.classList.remove('active'));
+      document.getElementById(`view-${tab}`).classList.add('active');
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+
+      const pill = document.getElementById('stretchy-pill');
+      pill.style.width = 'calc(54% - 5px)';
+      pill.style.transform = tab === 'phrases' ? 'translateX(0%)' : 'translateX(92%)';
+      setTimeout(() => {
+        pill.style.width = 'calc(50% - 5px)';
+        pill.style.transform = tab === 'phrases' ? 'translateX(0%)' : 'translateX(100%)';
+      }, 145);
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    /* =========================================================
+       SECTION 1 RENDER: KUNDALIK GAPLAR (NO SEARCH, SVG ICONS)
+       ========================================================= */
+    function renderCategoryPills() {
+      const wrap = document.getElementById('category-pills');
+      wrap.innerHTML = CATEGORIES.map(cat => {
+        const count = cat === 'Saqlanganlar' ? ` (${bookmarks.length})` : '';
+        return `<button class="pill-btn ${activeCategory === cat ? 'active' : ''}" onclick="setCategory('${cat.replace(/'/g, "\\'")}')">${cat}${count}</button>`;
+      }).join('');
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      renderCategoryPills();
+      renderPhrases();
+    }
+
+    function toggleBookmark(en) {
+      if (bookmarks.includes(en)) {
+        bookmarks = bookmarks.filter(x => x !== en);
+        showToast("Saqlanganlardan olib tashlandi");
+      } else {
+        bookmarks.push(en);
+        showToast("Saqlanganlarga qo'shildi");
+      }
+      setLS('le_bookmarks', bookmarks);
+      renderCategoryPills();
+      renderPhrases();
+    }
+
+    function renderPhrases() {
+      const filtered = PHRASES.filter(p =>
+        activeCategory === 'Hammasi' ||
+        (activeCategory === 'Saqlanganlar' ? bookmarks.includes(p.en) : p.cat === activeCategory)
+      );
+
+      document.getElementById('phrase-count-badge').textContent = `${filtered.length} ta gap`;
+      const grid = document.getElementById('phrases-grid');
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="glass-panel" style="grid-column:1/-1;padding:36px;text-align:center;color:var(--text-muted);font-weight:600;">Saqlangan gaplar hozircha yo'q.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => {
+        const isSaved = bookmarks.includes(p.en);
+        const safeEn = p.en.replace(/'/g, "\\'");
+        return `
+          <div class="glass-panel phrase-card">
+            <div>
+              <span class="phrase-cat-tag">${p.cat}</span>
+              <div class="phrase-en">${p.en}</div>
+              <div class="phrase-uz">${p.uz}</div>
+              <div class="phrase-pron">O'qilishi: ${p.pr}</div>
+            </div>
+            <div class="card-actions">
+              <button class="svg-icon-btn primary-icon" title="Eshitish" aria-label="Eshitish" onclick="speakText('${safeEn}', 'en-US')">
+                ${ICONS.volume}
+              </button>
+              <button class="svg-icon-btn" title="Nusxalash" aria-label="Nusxalash" onclick="copyText('${safeEn}', this)">
+                ${ICONS.copy}
+              </button>
+              <button class="svg-icon-btn ${isSaved ? 'saved' : ''}" title="${isSaved ? 'Saqlangan' : 'Saqlash'}" aria-label="Saqlash" onclick="toggleBookmark('${safeEn}')">
+                ${isSaved ? ICONS.bookmarkFilled : ICONS.bookmark}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      bindTilt();
+    }
+
+    /* =========================================================
+       SECTION 2: SMART TRANSLATE
+       ========================================================= */
+    function isSaneTranslation(output) {
+      if (!output) return false;
+      const clean = output.trim();
+      if (!clean || /^[a-z]\/[a-z]+$/i.test(clean) || clean.includes('c/dictation')) return false;
+      return true;
+    }
+
+    async function runTranslate() {
+      const inpEl = document.getElementById('tr-input');
+      const outEl = document.getElementById('tr-output');
+      const statusEl = document.getElementById('tr-status');
+      const badge = document.getElementById('autocorrect-badge');
+      const badgeText = document.getElementById('autocorrect-text');
+
+      const raw = inpEl.value.trim();
+      if (!raw) {
+        outEl.value = '';
+        badge.classList.remove('show');
+        statusEl.textContent = 'Tayyor';
+        return;
+      }
+
+      const { corrected, changed } = autoCorrectText(raw, trDir);
+      const queryText = changed ? corrected : raw;
+
+      if (changed) {
+        pendingCorrection = corrected;
+        badgeText.innerHTML = `Avtomatik to'g'irlandi: <strong>${corrected}</strong>`;
+        badge.classList.add('show');
+      } else {
+        badge.classList.remove('show');
+      }
+
+      outEl.value = 'Tarjima qilinmoqda...';
+      statusEl.textContent = 'Kutilmoqda...';
+
+      const localResult = matchLocalTranslation(queryText, trDir);
+      if (localResult) {
+        outEl.value = decodeHtmlEntities(localResult);
+        statusEl.textContent = 'Aniq tarjima';
+        saveHistory(queryText, outEl.value, trDir);
+        return;
+      }
+
+      const [sl, tl] = trDir.split('|');
+
+      try {
+        const gRes = await fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=${sl}&tl=${tl}&dt=t&q=${encodeURIComponent(queryText)}`);
+        if (gRes.ok) {
+          const gData = await gRes.json();
+          const decoded = decodeHtmlEntities((gData[0] || []).map(s => s[0]).join(''));
+          if (isSaneTranslation(decoded)) {
+            outEl.value = decoded;
+            statusEl.textContent = 'Onlayn tarjima';
+            saveHistory(queryText, decoded, trDir);
+            return;
+          }
+        }
+      } catch {}
+
+      try {
+        const mRes = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(queryText)}&langpair=${trDir}`);
+        if (mRes.ok) {
+          const mData = await mRes.json();
+          const decoded = decodeHtmlEntities(mData?.responseData?.translatedText || '');
+          if (isSaneTranslation(decoded)) {
+            outEl.value = decoded;
+            statusEl.textContent = 'Onlayn tarjima';
+            saveHistory(queryText, decoded, trDir);
+            return;
+          }
+        }
+      } catch {}
+
+      outEl.value = "Internet aloqasini tekshiring yoki oddiyroq gap yozing.";
+      statusEl.textContent = 'Xatolik';
+    }
+
+    function saveHistory(src, dst, dir) {
+      trHistory = [{ src, dst, dir }, ...trHistory.filter(h => !(h.src === src && h.dir === dir))].slice(0, 8);
+      setLS('le_tr_history', trHistory);
+      renderHistory();
+    }
+
+    function renderHistory() {
+      const wrap = document.getElementById('history-list');
+      if (!trHistory.length) {
+        wrap.innerHTML = `<div style="font-size:0.84rem;color:var(--text-muted);">Hozircha tarjimalar yo'q.</div>`;
+        return;
+      }
+      wrap.innerHTML = trHistory.map(h => {
+        const safeEn = (h.dir === 'uz|en' ? h.dst : h.src).replace(/'/g, "\\'");
+        return `
+          <div class="history-item">
+            <div style="min-width:0;">
+              <strong style="display:block;">${h.src}</strong>
+              <span style="color:var(--blue-bright);font-weight:600;">${h.dst}</span>
+            </div>
+            <button class="svg-icon-btn" title="Tinglash" aria-label="Tinglash" onclick="speakText('${safeEn}', 'en-US')">
+              ${ICONS.volume}
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('tr-go').addEventListener('click', runTranslate);
+    document.getElementById('tr-input').addEventListener('keydown', (e) => {
+      if (e.ctrlKey && e.key === 'Enter') runTranslate();
+    });
+    document.getElementById('apply-correction').addEventListener('click', () => {
+      if (!pendingCorrection) return;
+      document.getElementById('tr-input').value = pendingCorrection;
+      document.getElementById('autocorrect-badge').classList.remove('show');
+      runTranslate();
+    });
+    document.getElementById('tr-clear').addEventListener('click', () => {
+      document.getElementById('tr-input').value = '';
+      document.getElementById('tr-output').value = '';
+      document.getElementById('autocorrect-badge').classList.remove('show');
+      document.getElementById('tr-status').textContent = 'Tayyor';
+    });
+    document.getElementById('tr-swap').addEventListener('click', () => {
+      trDir = trDir === 'uz|en' ? 'en|uz' : 'uz|en';
+      document.getElementById('tr-from-label').textContent = trDir === 'uz|en' ? "O'zbekcha" : 'Inglizcha';
+      document.getElementById('tr-to-label').textContent = trDir === 'uz|en' ? 'Inglizcha' : "O'zbekcha";
+      const inp = document.getElementById('tr-input');
+      const out = document.getElementById('tr-output');
+      const tmp = inp.value; inp.value = out.value; out.value = tmp;
+      document.getElementById('autocorrect-badge').classList.remove('show');
+    });
+    document.getElementById('tr-copy').addEventListener('click', function () {
+      const val = document.getElementById('tr-output').value.trim();
+      if (val) copyText(val, this);
+    });
+    document.getElementById('tr-speak-in').addEventListener('click', () => {
+      const val = document.getElementById('tr-input').value.trim();
+      if (val) speakText(val, trDir === 'en|uz' ? 'en-US' : 'uz-UZ');
+    });
+    document.getElementById('tr-speak-out').addEventListener('click', () => {
+      const val = document.getElementById('tr-output').value.trim();
+      if (val) speakText(val, trDir === 'uz|en' ? 'en-US' : 'uz-UZ');
+    });
+    document.getElementById('clear-history').addEventListener('click', () => {
+      trHistory = [];
+      setLS('le_tr_history', trHistory);
+      renderHistory();
+      showToast('Tarix tozalandi');
+    });
+
+    document.querySelectorAll('[data-ex]').forEach(chip => {
+      chip.addEventListener('click', () => {
+        if (trDir !== chip.dataset.dir) {
+          trDir = chip.dataset.dir;
+          document.getElementById('tr-from-label').textContent = trDir === 'uz|en' ? "O'zbekcha" : 'Inglizcha';
+          document.getElementById('tr-to-label').textContent = trDir === 'uz|en' ? 'Inglizcha' : "O'zbekcha";
+        }
+        document.getElementById('tr-input').value = chip.dataset.ex;
+        runTranslate();
+      });
+    });
+
+    window.addEventListener('load', () => {
+      initAppAuthAndSettings();
+      renderCategoryPills();
+      renderPhrases();
+      renderHistory();
+    });
+  </script>
+</body>
+</html>
