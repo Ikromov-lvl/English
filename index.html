@@ -593,14 +593,6 @@
 
     .autocorrect-badge.show { display: flex; }
 
-    .example-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 16px;
-      align-items: center;
-    }
-
     .history-wrap {
       margin-top: 22px;
       padding: 20px;
@@ -945,15 +937,6 @@
               <span id="tr-status" style="font-size:0.78rem;color:var(--blue-bright);font-weight:700;">Tayyor</span>
             </div>
           </div>
-        </div>
-
-        <div class="example-chips">
-          <span style="font-size:0.8rem;color:var(--text-muted);font-weight:600;">Misollar:</span>
-          <button class="pill-btn" data-ex="Mening ismim Umar" data-dir="uz|en">Mening ismim Umar</button>
-          <button class="pill-btn" data-ex="Salom" data-dir="uz|en">Salom</button>
-          <button class="pill-btn" data-ex="Qalaysiz?" data-dir="uz|en">Qalaysiz?</button>
-          <button class="pill-btn" data-ex="I lern english" data-dir="en|uz">I lern english</button>
-          <button class="pill-btn" data-ex="I love english" data-dir="en|uz">I love english</button>
         </div>
       </div>
 
@@ -1655,18 +1638,6 @@
       setLS('le_tr_history', trHistory);
       renderHistory();
       showToast('Tarix tozalandi');
-    });
-
-    document.querySelectorAll('[data-ex]').forEach(chip => {
-      chip.addEventListener('click', () => {
-        if (trDir !== chip.dataset.dir) {
-          trDir = chip.dataset.dir;
-          document.getElementById('tr-from-label').textContent = trDir === 'uz|en' ? "O'zbekcha" : 'Inglizcha';
-          document.getElementById('tr-to-label').textContent = trDir === 'uz|en' ? 'Inglizcha' : "O'zbekcha";
-        }
-        document.getElementById('tr-input').value = chip.dataset.ex;
-        runTranslate();
-      });
     });
 
     window.addEventListener('load', () => {
